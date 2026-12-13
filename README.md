@@ -6,13 +6,11 @@ Assistant intelligent pour aider les étudiants à analyser l'adéquation entre 
 
 ---
 
-## Membres de l'équipe
+## Auteur
 
-Projet réalisé dans un cadre universitaire par :
+Projet universitaire réalisé individuellement par :
 
-- **[À compléter — Membre 1]** — Rôle : [ex. Architecture & Intégration Gemini]
-- **[À compléter — Membre 2]** — Rôle : [ex. Extraction PDF, Schémas Zod & API]
-- **[À compléter — Membre 3]** — Rôle : [ex. Interface SaaS & Tests]
+- **Mustapha Niamane** — Conception, développement Full Stack, intégration Gemini, schémas Zod et interface utilisateur
 
 ---
 
