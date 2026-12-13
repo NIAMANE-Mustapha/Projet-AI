@@ -5,6 +5,7 @@ import {
   formatGeminiError,
   getGeminiModel,
   isGeminiConfigured,
+  MissingGeminiKeyError,
 } from "@/lib/ai/gemini";
 import { extractTextFromPdfFile, PdfValidationError } from "@/lib/pdf";
 import {
@@ -50,14 +51,10 @@ export async function POST(request: Request) {
     const preview = text.slice(0, 1500);
 
     if (!isGeminiConfigured()) {
-      const formatted = formatGeminiError(
-        new Error(
-          "La variable GEMINI_API_KEY est absente ou non configurée.",
-        ),
-      );
+      const formatted = formatGeminiError(new MissingGeminiKeyError());
       return NextResponse.json(
         {
-          code: "MISSING_API_KEY",
+          code: formatted.code,
           message:
             "Le texte du PDF a bien été extrait (" +
             totalPages +
@@ -66,7 +63,7 @@ export async function POST(request: Request) {
           totalPages,
           fileName: file.name,
         },
-        { status: formatted.status === 500 ? 503 : formatted.status },
+        { status: formatted.status },
       );
     }
 

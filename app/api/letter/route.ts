@@ -5,6 +5,7 @@ import {
   formatGeminiError,
   getGeminiModel,
   isGeminiConfigured,
+  MissingGeminiKeyError,
 } from "@/lib/ai/gemini";
 import { createAlternanceTools } from "@/lib/ai/tools";
 import {
@@ -89,12 +90,10 @@ export async function POST(request: Request) {
     }
 
     if (!isGeminiConfigured()) {
-      const formatted = formatGeminiError(
-        new Error("La variable GEMINI_API_KEY est absente ou non configurée."),
-      );
+      const formatted = formatGeminiError(new MissingGeminiKeyError());
       return NextResponse.json(
-        { code: "MISSING_API_KEY", message: formatted.message },
-        { status: 503 },
+        { code: formatted.code, message: formatted.message },
+        { status: formatted.status },
       );
     }
 

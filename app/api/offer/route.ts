@@ -5,6 +5,7 @@ import {
   formatGeminiError,
   getGeminiModel,
   isGeminiConfigured,
+  MissingGeminiKeyError,
 } from "@/lib/ai/gemini";
 import {
   buildOfferExtractionPrompt,
@@ -52,18 +53,14 @@ export async function POST(request: Request) {
       }
 
       if (!isGeminiConfigured()) {
-        const formatted = formatGeminiError(
-          new Error(
-            "La variable GEMINI_API_KEY est absente ou non configurée.",
-          ),
-        );
+        const formatted = formatGeminiError(new MissingGeminiKeyError());
         return NextResponse.json(
           {
-            code: "MISSING_API_KEY",
+            code: formatted.code,
             message:
               "La clé GEMINI_API_KEY est absente dans .env.local. Vous pouvez configurer la clé ou saisir l'offre manuellement dans le formulaire ci-dessous.",
           },
-          { status: formatted.status === 500 ? 503 : formatted.status },
+          { status: formatted.status },
         );
       }
 
