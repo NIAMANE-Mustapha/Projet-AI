@@ -8,10 +8,9 @@ Assistant intelligent pour aider les étudiants à analyser l'adéquation entre 
 
 ## Auteur
 
-Projet universitaire réalisé individuellement par :
+Projet universitaire réalisé par :
 
 - **Mustapha Niamane** — Conception, développement Full Stack, intégration Gemini, schémas Zod et interface utilisateur
-
 ---
 
 ## Problème utilisateur et objectifs
